@@ -250,3 +250,4 @@
   изменения EAM и документация.
 - Проверки: unit 10/10, integration, subdir, real-smoke; все страницы
   лендинга и `landing-assets` отдают 200, относительные ссылки валидны.
+- Коммит: `61cbe55 feat: support static landing in the common root`.
