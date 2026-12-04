@@ -27,4 +27,17 @@ if ($path !== '/' && $rootReal !== false && $file !== false
     return false;
 }
 
+if (is_dir($root . $path)) {
+    if ($path !== '/' && !str_ends_with($path, '/')) {
+        header('Location: ' . $path . '/', true, 301);
+        return true;
+    }
+    $index = rtrim($root . $path, '/') . '/index.html';
+    if (is_file($index)) {
+        header('Content-Type: text/html; charset=UTF-8');
+        readfile($index);
+        return true;
+    }
+}
+
 require $root . '/index.php';

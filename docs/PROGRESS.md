@@ -232,3 +232,21 @@
 - Добавлен `docs/CONTENT.md`; обновлены README, INSTALL и CONFIG.
 - Тесты: unit 10/10, integration (контент и fallback), subdir, real-smoke.
 - Коммит: `d83ea21 feat: add editable content files for landing and footer`.
+
+## 2026-12-04 — общий корень со статическим лендингом
+
+- Корневой `.htaccess`: `DirectoryIndex index.html index.php` — статический
+  landing имеет приоритет, EAM-маршруты уходят в `index.php`.
+- Лендинг использует отдельный каталог `landing-assets/`, чтобы не смешивать
+  CSS/JS с EAM `assets/`.
+- Cookie `eam_lang` теперь не `HttpOnly`: её читает и пишет статический
+  лендинг, а EAM использует тот же выбор языка.
+- `server/router.php` для dev-режима отдаёт `index.html` из каталогов и
+  редиректит `/ru` → `/ru/`, сохраняя fallback на `index.php`.
+- `server/nginx.conf.example` обновлён на `index index.html index.php`.
+- Документация: common-root вариант в `docs/INSTALL.md`, README и
+  `deliver/jabber-name/README.md`.
+- Статические страницы остаются вне git (`deliver/` ignored); в git только
+  изменения EAM и документация.
+- Проверки: unit 10/10, integration, subdir, real-smoke; все страницы
+  лендинга и `landing-assets` отдают 200, относительные ссылки валидны.

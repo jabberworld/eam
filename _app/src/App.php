@@ -530,7 +530,8 @@ final class App
             'expires' => time() + 31536000,
             'path' => '/',
             'secure' => $this->request->isSecure(),
-            'httponly' => true,
+            // Shared with the static landing; it is not a secret.
+            'httponly' => false,
             'samesite' => 'Lax',
         ]);
     }

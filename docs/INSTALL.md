@@ -125,6 +125,35 @@
 Если `_app` отдаёт `200`, немедленно закройте доступ: проверьте
 `AllowOverride`, `mod_rewrite` и расположение `.htaccess`.
 
+## Общий корень со статическим лендингом
+
+Если EAM и статический landing из `deliver/jabber-name` должны жить в одном
+корне домена:
+
+1. Скопируйте **содержимое** `deliver/jabber-name/` в корень EAM
+   (`index.html`, `ru/`, `en/`, `uk/`, `pl/`, `landing-assets/`).
+2. В корневом `.htaccess` установите:
+   ```apache
+   DirectoryIndex index.html index.php
+   ```
+3. В конфиге EAM:
+   ```php
+   'base_url' => 'https://test.jabber.name',
+   ```
+4. В `landing-assets/js/config.js`:
+   ```js
+   window.EAM_APP_BASE = "";
+   ```
+5. Не смешивайте assets: у лендинга `landing-assets/`, у EAM `assets/`.
+
+Тогда `/` и языковые каталоги отдают статический landing, а `/registration`,
+`/change-email`, `/reset-password`, `/delete-account` — EAM через `index.php`.
+Cookie `eam_lang` общая: язык, выбранный на лендинге, применяется в EAM, и
+наоборот.
+
+Если EAM остаётся в `/eam`, статический landing размещается в корне, а в
+`config.js` указывается `window.EAM_APP_BASE = "/eam";`.
+
 ## Nginx
 
 Для Nginx используйте `server/nginx.conf.example` как основу. Ключевые

@@ -109,6 +109,14 @@ EAM_CONFIG
 Шаблон: `_app/config/config.example.php`.
 Секреты не коммитятся.
 
+## Статический лендинг
+
+`deliver/jabber-name/` содержит самостоятельный многоязычный landing и
+страницы `jabberon`/`slidge`. Его можно разместить в общем корне с EAM:
+`DirectoryIndex index.html index.php`, assets лендинга — `landing-assets/`,
+`EAM_APP_BASE = ""`. Подробно: `docs/INSTALL.md` и
+`deliver/jabber-name/README.md`.
+
 ## Не-shared хостинг
 
 Скрипты и инструкции для Apache/Nginx/PHP-FPM:

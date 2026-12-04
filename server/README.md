@@ -46,6 +46,19 @@ sudo systemctl reload apache2
 RewriteBase /eam/
 ```
 
+## Статический лендинг в общем корне
+
+Если в корне рядом с EAM лежит статический `index.html` и `landing-assets/`,
+в `.htaccess` должен быть:
+
+```apache
+DirectoryIndex index.html index.php
+```
+
+Nginx: `index index.html index.php;` — это уже указано в
+`server/nginx.conf.example`. Статический landing и EAM используют общую
+cookie `eam_lang`.
+
 ## Nginx
 
 Скопируйте и адаптируйте `server/nginx.conf.example`. Важно закрыть:
